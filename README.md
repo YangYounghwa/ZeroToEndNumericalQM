@@ -1,10 +1,12 @@
 # Zero to End Numerical Quantum Mechanics
 
-Learn PyTorch through numerical quantum mechanics. Use NumPy for comparison
+Learn numerical quantum mechanics with PyTorch toward distributed quantum Monte Carlo
+(QMC) simulations of semiconductor electronic structure. Use NumPy for comparison
 and SciPy for selected sparse solvers and propagation. Each chapter explains
 the foundations it needs.
 
-The project uses Python 3.14 through `uv`.
+The project uses Python 3.14 through `uv`. The optional MPI exercise uses
+the `mpi` dependency group. The other exercises require no MPI installation.
 
 The project starts with small problems that have analytical solutions. It then
 progresses toward many-body systems, tensor networks, quantum Monte Carlo, and
@@ -12,6 +14,16 @@ neural quantum states.
 
 Develop one chapter at a time. Test its results against known results or
 physical invariants before marking it complete.
+
+## Short route to distributed QMC
+
+Start with the infinite well and oscillator. Complete the Gaussian variational
+exercise. Study the sparse 1D solver and radial hydrogen. Continue with
+[oscillator VMC](07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md),
+[hydrogen VMC](07_quantum_monte_carlo/02_hydrogen_vmc/README.md) and
+[parallel hydrogen VMC](07_quantum_monte_carlo/03_parallel_hydrogen_vmc/README.md).
+The parallel chapter includes a checker for your own files. The full course
+also covers time evolution, spin and exact diagonalization.
 
 ## Documents
 
@@ -38,6 +50,10 @@ physical invariants before marking it complete.
 - [Phase 3, Chapter 5: Small Hubbard system](03_spin_and_few_body/05_small_hubbard_system/README.md)
 - [Phase 4: Many-body exact diagonalization](04_exact_diagonalization/README.md)
 - [Phase 4, Chapter 1: Transverse-field Ising chain](04_exact_diagonalization/01_transverse_field_ising/README.md)
+- [Phase 7: Quantum Monte Carlo](07_quantum_monte_carlo/README.md)
+- [First QMC lesson: Harmonic-oscillator VMC](07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md)
+- [Second QMC lesson: Hydrogen VMC](07_quantum_monte_carlo/02_hydrogen_vmc/README.md)
+- [Third QMC lesson: Parallel hydrogen VMC](07_quantum_monte_carlo/03_parallel_hydrogen_vmc/README.md)
 - [PyTorch troubleshooting](PYTORCH_TROUBLESHOOTING.md)
 - [Code-quality tools](CODE_QUALITY.md)
 
@@ -109,4 +125,12 @@ Phase 4 Chapter 1 adds the open transverse-field Ising chain. Its
 checks bit bases, parity sectors, sparse residuals, and exact critical-chain
 energies. It separates finite-size physics from numerical error.
 
-The next chapter is the Heisenberg spin chain.
+The QMC branch now includes [harmonic-oscillator VMC](07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md)
+and [hydrogen VMC](07_quantum_monte_carlo/02_hydrogen_vmc/README.md).
+Hydrogen adds Cartesian sampling, radial measures, and the Coulomb cusp.
+The [parallel VMC study](07_quantum_monte_carlo/03_parallel_hydrogen_vmc/VALIDATION.md)
+compares independent chains with repeated streams. It measures startup,
+speedup and effective samples per second. An MPI exercise checks that
+changing the rank count preserves the scalar NumPy results.
+The next chapter to build is interacting helium VMC.
+The Heisenberg chain remains an optional exact-diagonalization extension.

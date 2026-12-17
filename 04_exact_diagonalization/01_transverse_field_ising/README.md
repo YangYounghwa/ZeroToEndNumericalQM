@@ -27,5 +27,6 @@ The dense solution uses at most 10 sites. The sparse interface permits up to
 14 sites. The experiment uses sparse solves through 12 sites. These are
 complete finite spin spaces. No spatial grid or basis cutoff is present.
 
-The next chapter is the Heisenberg spin chain. It introduces conserved total
-Z magnetization and direct construction in fixed-magnetization sectors.
+The Heisenberg spin chain is a planned extension for conserved total
+Z magnetization. The [QMC route](../../07_quantum_monte_carlo/README.md)
+can proceed without this extension.

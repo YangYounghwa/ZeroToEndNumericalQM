@@ -122,12 +122,18 @@ Keep reusable algorithms out of the experiment file.
 1. Read the physical explanation and equation derivation in `theory.md`.
 2. Understand the discretization in `numerical_method.md`.
 3. Implement the PyTorch version using `coding_hints.md`.
-4. Test it against an analytical or trusted reference result.
+4. Test your own module against an analytical or trusted reference result.
 5. Perform separate grid, domain, and time-step studies where applicable.
 6. Read or implement the NumPy comparison; use its SciPy sparse method when useful.
 7. Compare identical physical and numerical parameters within a defined tolerance.
 8. Record errors, limitations, and conclusions.
 9. Start the next chapter only after the completion criteria pass.
+
+The default suite imports supplied solutions. For an exercise, check the
+module path before trusting a passing test. Make a prediction. Test the
+prediction. Confirm that one deliberate error fails the test. Restore the
+correct implementation. The [parallel VMC lesson](07_quantum_monte_carlo/03_parallel_hydrogen_vmc/README.md)
+shows how to run a separate checker on a learner file.
 
 ## Definition of Done
 
@@ -265,7 +271,8 @@ Reduced radial hydrogen equation on a finite half-line.
 
 ### Next step
 
-Build a two-dimensional Cartesian solver that retains both coordinates.
+On the QMC route, continue with oscillator VMC after the Gaussian variational
+exercise. On the full grid route, build a two-dimensional Cartesian solver.
 
 ## Seventh Chapter Plan
 
@@ -519,5 +526,47 @@ Open transverse-field Ising chain with Pauli normalization.
 
 ### Next chapter
 
-Add the Heisenberg spin chain with fixed-magnetization sectors. Construct
-those sectors directly before diagonalization.
+For the optional spin-chain extension, add the Heisenberg model with
+fixed-magnetization sectors. The QMC route can proceed independently.
+
+## First QMC chapter: Harmonic-oscillator VMC
+
+This is the first sampling lesson on the semiconductor QMC route.
+It follows the Gaussian variational exercise without requiring all Phase 4 models.
+
+- Derive the local energy and exact position moments.
+- Implement independent PyTorch and NumPy Metropolis samplers.
+- Retain rejections and inspect warm-up sensitivity.
+- Estimate errors with block means and inspect block-size stability.
+- Compare alpha scans with analytical energies.
+- Use off-optimum moments to avoid the zero-variance validation trap.
+- Inspect sample-count, proposal-width, and independent-seed studies.
+
+Next, use hydrogen as an atomic benchmark before adding helium interactions.
+
+## Second QMC chapter: Hydrogen VMC
+
+- Use atomic units and a fixed proton with one electron.
+- Derive the Cartesian density and its radial volume factor.
+- Derive the three-dimensional Laplacian and the electron-proton cusp.
+- Implement independent Cartesian PyTorch and NumPy samplers.
+- Compare with direct Gamma-radius sampling and radial quadrature.
+- Check radial moments and angular isotropy away from the exact state.
+- Inspect block errors, sample count, proposal width, and warm-up sensitivity.
+- Handle the exact-origin limit without clipping the Coulomb potential.
+
+Next, distribute hydrogen sampling before adding electron interactions.
+
+## Third QMC chapter: Parallel hydrogen VMC
+
+- Keep the Hamiltonian and total work fixed.
+- Compare batched PyTorch walkers with scalar PyTorch chains.
+- Assign random streams by global chain ID.
+- Compare serial NumPy with a process pool and an optional MPI gather.
+- Form blocks within a chain. Check each chain ID exactly once.
+- Detect a false reduction in uncertainty from duplicate trajectories.
+- Measure startup, speedup, efficiency and effective samples per second.
+- Verify the learner's files independently of the supplied solutions.
+
+Next, add helium VMC. Keep both electron positions in each walker.
+Derive the spin-singlet symmetry and include the electron repulsion.

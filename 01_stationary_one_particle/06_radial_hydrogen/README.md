@@ -1,6 +1,6 @@
 # Chapter 6: Radial Hydrogen Equation
 
-This final stationary-one-particle chapter solves the Coulomb problem after
+This chapter solves the Coulomb problem after
 separating its angular variables. It introduces the reduced radial
 wavefunction, the singular origin, angular-momentum sectors, and sparse
 eigenvalue calculations.
@@ -27,8 +27,8 @@ eigenvalue calculations.
 8. `solutions/radial_hydrogen_numpy_solution.py`
 9. `solutions/radial_hydrogen_convergence.py`
 
-Editable copies of the starters are provided in `workbench/`. That directory
-is ignored by Git, Ruff, and mypy.
+Copy the starters to a subject folder in `workbench/`. Git, Ruff and mypy
+ignore that directory.
 
 ## Commands
 
@@ -57,6 +57,7 @@ The examples use atomic units: `m = hbar = 1` and Coulomb potential
 
 ## Next step
 
-Phase 2 starts time evolution with a free Gaussian wave packet. Stationary
-eigenstates are replaced by a complex state that changes in time, and norm
-conservation becomes a central validation check.
+For distributed QMC, study [oscillator VMC](../../07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md)
+after the Gaussian variational exercise. Compare the 1s energy and mean
+radius here with [hydrogen VMC](../../07_quantum_monte_carlo/02_hydrogen_vmc/README.md).
+For the full grid sequence, continue with [two-dimensional stationary problems](../07_two_dimensional_stationary/README.md).

@@ -10,6 +10,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+mpi = [
+    "mpi4py>=4.1",
+    "impi-rt>=2021.16; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
 dev = [
     "mypy>=1.18",
     "pytest>=8.0",
@@ -18,7 +22,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["01_stationary_one_particle", "02_time_evolution", "03_spin_and_few_body", "04_exact_diagonalization"]
+testpaths = ["01_stationary_one_particle", "02_time_evolution", "03_spin_and_few_body", "04_exact_diagonalization", "07_quantum_monte_carlo"]
 addopts = "-ra -p no:cacheprovider"
 
 [tool.ruff]

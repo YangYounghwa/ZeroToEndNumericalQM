@@ -58,3 +58,10 @@ and [the solution](solutions/harmonic_oscillator_variational.py).
 The theory and numerical-method documents derive the Gaussian energy and the
 oscillator-basis matrix. Optimize a trial width with PyTorch, check its gradient,
 and compare basis-size convergence with finite-difference grid convergence.
+
+## QMC route
+
+Continue with the [general 1D solver](../05_general_one_dimensional_potential/README.md)
+and [radial hydrogen](../06_radial_hydrogen/README.md) for the grid reference.
+The [oscillator VMC lesson](../../07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md)
+can also start directly after the Gaussian exercise.

@@ -2,12 +2,52 @@
 
 ## Goal
 
-Learn PyTorch through numerical quantum mechanics. Use NumPy implementations
-for comparison and SciPy only where sparse numerical methods are useful.
+Learn numerical quantum mechanics for distributed quantum Monte Carlo (QMC)
+simulations of semiconductor electronic structure. Use PyTorch for the main
+exercises. Use NumPy for comparison and SciPy for selected numerical methods.
 
 Each physics problem introduces the mathematics, numerical method, and PyTorch
 tools it needs. Implement and check PyTorch first. Then compare with NumPy.
 Use SciPy when needed; a third implementation of every problem is not required.
+
+## Current route toward semiconductor QMC
+
+Folder numbers group subjects. Follow this path for electronic structure.
+
+| Step | Exercise | Evidence of progress |
+| --- | --- | --- |
+| 1 | [Infinite well](01_stationary_one_particle/01_infinite_square_well/README.md) and [oscillator](01_stationary_one_particle/02_harmonic_oscillator/README.md) | Predict grid error. Optimize a Gaussian trial state. |
+| 2 | [Sparse 1D solver](01_stationary_one_particle/05_general_one_dimensional_potential/README.md) and [radial hydrogen](01_stationary_one_particle/06_radial_hydrogen/README.md) | Separate eigenpair residuals, grid error and domain error. |
+| 3 | [Oscillator VMC](07_quantum_monte_carlo/01_harmonic_oscillator_vmc/README.md) | Derive local energy. Explain the effect of correlation on uncertainty. |
+| 4 | [Hydrogen VMC](07_quantum_monte_carlo/02_hydrogen_vmc/README.md) | Compare energy and mean radius with the radial calculation. Check a trial state away from the minimum. |
+| 5 | [Parallel hydrogen VMC](07_quantum_monte_carlo/03_parallel_hydrogen_vmc/README.md) | Batch independent chains. Check 1, 2 and 4 CPU workers. Measure effective samples per second. Repeat with MPI when available. |
+| 6 | Helium VMC (next to build) | Add electron repulsion. Check spin-singlet symmetry. Compare product and correlated trial states. |
+| 7 | Many-electron trial states | Use Slater determinants and Jastrow factors. Check exchange signs. |
+| 8 | Periodic systems | Study lattices, Bloch states, reciprocal space, bands and HF/DFT orbitals. |
+| 9 | Materials QMC | Reproduce a small periodic VMC benchmark. Check pseudopotentials, cell size and twist sampling. |
+| 10 | Imaginary time and fixed-node DMC | Inspect time-step, population and fixed-node errors separately. |
+
+### How to use a chapter
+
+Predict one result before reading the reference code. Implement a starter in
+`workbench/`. Run a test that imports your own implementation. Check that it
+detects an intentional error. Restore the correct code. Record the prediction,
+measurement and explanation in Markdown. The default suite checks supplied
+solutions. The parallel chapter includes a separate learner check.
+
+### Distributed computing milestone
+
+Keep a fixed set of chain IDs when changing the worker count. Show how a
+repeated seed can produce a false gain in precision. Compare per-chain
+statistics with serial results. Measure startup and steady-state costs
+separately. Transfer block summaries across ranks. Use the same checks on
+multiple nodes when available. Independent walkers apply to fixed-parameter
+VMC. Revisit communication and population control for DMC.
+
+Small exact-diagonalization problems remain useful benchmarks. More spin-chain
+chapters, extensive real-time dynamics, tensor networks, and neural states are
+optional branches. Do not require them before starting VMC. The full variational
+phase is not a prerequisite for the first oscillator sampling lesson.
 
 ## Foundations Introduced Within Chapters
 
@@ -224,7 +264,7 @@ variational, tensor-network, and Monte Carlo methods.
 ## Phase 5: Variational Methods
 
 Build on the simple variational exercise introduced with stationary problems.
-This phase develops optimization before DMRG and variational Monte Carlo. Other
+This phase extends optimization for DMRG and advanced variational states. Other
 Monte Carlo methods also need ideas such as imaginary-time projection; they are
 not all variational minimization algorithms.
 
@@ -268,25 +308,27 @@ methods. It does not need to precede quantum Monte Carlo.
 
 ## Phase 7: Quantum Monte Carlo
 
-This is another specialization after small-system benchmarks and variational
-methods. Tensor networks are not a prerequisite.
+Start after the oscillator and its Gaussian variational exercise. Use the
+[QMC index](07_quantum_monte_carlo/README.md) for the available chapters.
 
 Give each method a separate chapter. They solve different problems and have
 different sources of error.
 
 ### Recommended order
 
-1. Random sampling and statistical error
-2. Metropolis-Hastings sampling
-3. Variational Monte Carlo
-4. Imaginary-time projection
-5. Diffusion Monte Carlo (optional advanced branch)
-6. Auxiliary-field quantum Monte Carlo (optional advanced branch)
+1. Oscillator VMC with Metropolis sampling and statistical error
+2. Hydrogen VMC with Cartesian sampling and analytical moments
+3. Parallel hydrogen VMC with batching, CPU workers and an MPI exercise
+4. Helium VMC and electron correlation
+5. Many-electron and periodic VMC
+6. Imaginary-time projection and diffusion Monte Carlo
+7. Auxiliary-field quantum Monte Carlo (optional advanced branch)
 
 ### Required topics
 
 - Burn-in and autocorrelation
 - Effective sample size
+- Chain-specific random streams, block aggregation and parallel efficiency
 - Error bars
 - Importance sampling
 - Bias and variance
@@ -329,9 +371,9 @@ Name the directory `modern_methods`. The state of the art changes over time.
 
 ## Scope Rule
 
-The first learning endpoint is a verified 1D stationary solver, wave-packet
-evolution, coupled spins, a small spin-chain exact-diagonalization calculation,
-and a variational calculation. Advanced branches are not required to reach it.
+The first distributed QMC milestone is a verified parallel hydrogen calculation.
+The broader numerical QM path also covers wave packets, coupled spins and a
+small spin-chain calculation. These remain available as independent studies.
 
 Do not implement all phases at once. Finish one chapter, including its tests and
 convergence study, before starting the next chapter.
